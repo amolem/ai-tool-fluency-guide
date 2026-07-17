@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A task-first framework for choosing AI tools, built with Claude as an AI collaborator under human review and final editorial judgment. See the Diligence Statement appendix for details.">
+<title>Find Your AI Tool — A Beginner's Field Guide</title>
+<style>
+  :root{
+    --bg:#101a1c;
+    --bg-elevated:#152224;
+    --bg-elevated-2:#1c2c2f;
+    --card:#fbf7ee;
+    --card-ink:#1c1a15;
+    --card-muted:#6b6558;
+    --line-on-card:#e4ddc9;
+    --amber:#f2a93b;
+    --coral:#ff7a6b;
+    --teal:#5fd0cd;
+    --violet:#a794ff;
+    --focus:#ffd166;
+    --shell-ink:#eef3f2;
+    --shell-muted:#9fb2b1;
+    --radius-lg:22px;
+    --radius-md:14px;
+    --radius-sm:8px;
+    --serif: Charter, "Iowan Old Style", "Bitstream Charter", Georgia, "Times New Roman", serif;
+    --display: "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #1a2b2d 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #16292b 0%, transparent 55%),
+      var(--bg);
+    color:var(--shell-ink);
+    font-family:var(--serif);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--teal);}
+
+  :focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 20px 100px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 20px 20px;
+    max-width:960px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    font-size:clamp(32px, 6vw, 52px);
+    line-height:1.04;
+    margin:0 0 18px;
+    max-width:14ch;
+  }
+  .hero-sub{
+    font-size:18px;
+    color:var(--shell-muted);
+    max-width:56ch;
+    margin:0 0 34px;
+  }
+  .hero-sub strong{color:var(--shell-ink); font-weight:600;}
+
+  /* ---------- TASK SELECTOR (signature element) ---------- */
+  .selector-panel{
+    background:var(--bg-elevated);
+    border:1px solid #24393c;
+    border-radius:var(--radius-lg);
+    padding:22px 20px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .selector-label{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--shell-muted);
+    margin:0 0 14px;
+  }
+  .selector-cluster{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    position:relative;
+    z-index:1;
+  }
+  .signal-btn{
+    font-family:var(--display);
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--shell-ink);
+    background:var(--bg-elevated-2);
+    border:1px solid #2c4548;
+    border-radius:999px;
+    padding:10px 18px;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    position:relative;
+  }
+  .signal-btn::before{
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--teal);
+    margin-right:9px;
+    vertical-align:middle;
+    box-shadow:0 0 0 0 rgba(95,208,205,.6);
+  }
+  .signal-btn:hover{
+    transform:translateY(-2px);
+    border-color:var(--teal);
+  }
+  .signal-btn[aria-pressed="true"]{
+    background:var(--teal);
+    color:#0a1516;
+    border-color:var(--teal);
+  }
+  .signal-btn[aria-pressed="true"]::before{
+    background:#0a1516;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .signal-btn[aria-pressed="true"]::before{
+      animation:pulse-dot 1.6s ease-out 1;
+    }
+  }
+  @keyframes pulse-dot{
+    0%{box-shadow:0 0 0 0 rgba(10,21,22,.5);}
+    100%{box-shadow:0 0 0 12px rgba(10,21,22,0);}
+  }
+  .selector-hint{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--shell-muted);
+    margin:0;
+  }
+
+  .selector-footer{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+
+  .clear-btn{
+    font-family:var(--mono);
+    font-size:12px;
+    background:none;
+    border:1px solid #2c4548;
+    color:var(--shell-muted);
+    padding:6px 12px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:opacity .15s ease, border-color .15s ease, color .15s ease;
+    opacity:.5;
+    pointer-events:none;
+  }
+  .clear-btn.active{
+    opacity:1;
+    pointer-events:auto;
+    color:var(--coral);
+    border-color:var(--coral);
+  }
+  .clear-btn.active:hover{
+    background:var(--coral);
+    color:#1c1a15;
+  }
+
+  .meta-note{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:8px;
+    font-size:13px;
+    color:var(--shell-muted);
+    max-width:64ch;
+    margin:0 0 26px;
+    padding:12px 14px;
+    background:var(--bg-elevated);
+    border:1px solid #24393c;
+    border-radius:var(--radius-sm);
+  }
+  .verify-badge{
+    font-family:var(--mono);
+    color:var(--teal);
+    white-space:nowrap;
+    font-size:12px;
+  }
+  .meta-sep{opacity:.4;}
+
+  .privacy-caveat{
+    margin:14px 0 0;
+    padding-top:14px;
+    border-top:1px dashed #4a5f61;
+    font-size:13.5px;
+    font-style:italic;
+    color:var(--shell-muted);
+  }
+
+  .why-link{
+    display:inline-block;
+    margin-top:8px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:#1a6f6c;
+    text-decoration:none;
+    border-bottom:1px solid currentColor;
+  }
+  .why-link:hover{color:#0f4a48;}
+
+  @media (max-width:480px){
+    .cat-body{font-size:16px;}
+    .cat-body p{margin:0 0 18px;}
+    .why-text{font-size:15px;}
+    .chart-row{padding:16px 16px;}
+    .hero{padding-top:40px;}
+  }
+
+  @media print{
+    body{background:#fff; color:#111;}
+    .skip-link, .selector-panel{display:none;}
+    .step-card, .chart-row, .cat-item, .ref-card{
+      background:#fff !important;
+      color:#111 !important;
+      border:1px solid #ccc !important;
+      box-shadow:none !important;
+      break-inside:avoid;
+    }
+    .aside-gutcheck, .callout-warn, .callout-takeaway{
+      background:#fff !important;
+      color:#111 !important;
+      border-left:3px solid #999 !important;
+    }
+    details > *{display:block !important;}
+    .chev{display:none;}
+    .cat-item summary{cursor:default;}
+    a{color:#111; text-decoration:underline;}
+    .why-link{color:#111;}
+    footer{color:#111;}
+    .footer-tagline, .footer-meta p, .verify-badge{color:#111 !important;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{margin-top:64px;}
+  .section-head{margin-bottom:22px;}
+  .section-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin:0 0 8px;
+  }
+  h2{
+    font-family:var(--display);
+    font-size:clamp(24px,4vw,32px);
+    margin:0 0 10px;
+    font-weight:700;
+  }
+  .section-desc{
+    color:var(--shell-muted);
+    max-width:64ch;
+    margin:0;
+  }
+
+  /* ---------- RUBRIC ---------- */
+  .rubric-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media (min-width:760px){
+    .rubric-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  .step-card{
+    background:var(--card);
+    color:var(--card-ink);
+    border-radius:var(--radius-md);
+    padding:22px 22px 24px;
+  }
+  .step-card.step-0{
+    background:linear-gradient(135deg,#1c2c2f,#213a3c);
+    color:var(--shell-ink);
+    border:1px dashed #3a5457;
+    grid-column:1 / -1;
+  }
+  .step-num{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    opacity:.65;
+    margin:0 0 6px;
+  }
+  .step-card h3{
+    font-family:var(--display);
+    font-size:19px;
+    margin:0 0 10px;
+  }
+  .step-card ul{
+    margin:0;
+    padding-left:20px;
+  }
+  .step-card li{margin-bottom:6px;}
+  .honesty-rule{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--line-on-card);
+    font-size:14.5px;
+  }
+
+  /* ---------- CHART (primary, task-first) ---------- */
+  .chart-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .chart-row{
+    background:var(--card);
+    color:var(--card-ink);
+    border-radius:var(--radius-md);
+    padding:18px 20px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    border:2px solid transparent;
+    scroll-margin-top:24px;
+  }
+  @media (min-width:760px){
+    .chart-row{
+      grid-template-columns:150px 220px 1fr;
+      align-items:start;
+      gap:22px;
+    }
+  }
+  .chart-row .task-name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:-0.01em;
+    padding-left:12px;
+    border-left:3px solid var(--amber);
+    line-height:1.2;
+  }
+  .chart-row .tool-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    align-content:flex-start;
+  }
+  .tool-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    background:#eee6cf;
+    color:var(--card-ink);
+    padding:4px 9px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .tool-tag.caveat{
+    background:#fce3cf;
+    color:#7a3d17;
+  }
+  .chart-row .why-text{
+    font-size:14.5px;
+    color:#3a362c;
+  }
+  .chart-row .why-text strong{color:var(--card-ink);}
+  @media (prefers-reduced-motion: no-preference){
+    .chart-row.highlighted{
+      animation:row-pulse 1.8s ease-out 1;
+    }
+  }
+  @keyframes row-pulse{
+    0%{border-color:var(--teal); box-shadow:0 0 0 0 rgba(95,208,205,.5);}
+    60%{border-color:var(--teal); box-shadow:0 0 0 14px rgba(95,208,205,0);}
+    100%{border-color:transparent;}
+  }
+  .chart-row.highlighted-static{border-color:var(--teal);}
+
+  /* ---------- SECONDARY REFERENCE (details) ---------- */
+  details.ref-toggle{
+    margin-top:18px;
+    background:var(--bg-elevated);
+    border:1px solid #24393c;
+    border-radius:var(--radius-md);
+    padding:4px 4px;
+  }
+  details.ref-toggle summary{
+    cursor:pointer;
+    list-style:none;
+    padding:14px 18px;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  details.ref-toggle summary::-webkit-details-marker{display:none;}
+  details.ref-toggle summary::after{
+    content:"+";
+    font-family:var(--mono);
+    font-size:20px;
+    color:var(--teal);
+    transition:transform .2s ease;
+  }
+  details.ref-toggle[open] summary::after{transform:rotate(45deg);}
+  .ref-table-wrap{padding:6px 18px 20px;}
+  .ref-card{
+    background:var(--card);
+    color:var(--card-ink);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .ref-card:last-child{margin-bottom:0;}
+  .ref-card .tool-name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:6px;
+  }
+  .ref-card dl{
+    margin:0;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:4px 12px;
+    font-size:13.5px;
+  }
+  .ref-card dt{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--card-muted);
+    padding-top:2px;
+  }
+  .ref-card dd{margin:0;}
+
+  /* ---------- ACCORDION (category deep dives) ---------- */
+  .accordion{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .cat-item{
+    background:var(--card);
+    color:var(--card-ink);
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    scroll-margin-top:24px;
+  }
+  .cat-item summary{
+    cursor:pointer;
+    list-style:none;
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    justify-content:space-between;
+  }
+  .cat-item summary::-webkit-details-marker{display:none;}
+  .cat-item summary .label-group{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;}
+  .cat-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--card-muted);
+  }
+  .cat-item summary h3{
+    font-family:var(--display);
+    font-size:17px;
+    margin:0;
+  }
+  .chev{
+    font-family:var(--mono);
+    color:#8a836f;
+    transition:transform .2s ease;
+    flex:0 0 auto;
+  }
+  .cat-item[open] .chev{transform:rotate(90deg);}
+  .cat-body{
+    padding:0 22px 26px;
+    font-size:15.5px;
+    color:#332f26;
+  }
+  .cat-body p{margin:0 0 14px;}
+  .cat-body p:last-child{margin-bottom:0;}
+  .cat-body strong{color:var(--card-ink);}
+
+  .aside-gutcheck{
+    font-size:14.5px;
+    color:var(--card-muted);
+    font-style:italic;
+    padding:12px 16px;
+    background:#f3ede0;
+    border-radius:var(--radius-sm);
+    border-left:3px solid #c9bfa0;
+  }
+  .callout-warn{
+    background:#fdf1ea;
+    border-left:3px solid var(--coral);
+    padding:14px 16px;
+    border-radius:var(--radius-sm);
+  }
+  .callout-takeaway{
+    background:#eef8f7;
+    border-left:3px solid var(--teal);
+    padding:14px 16px;
+    border-radius:var(--radius-sm);
+    font-size:16px;
+  }
+
+  footer{
+    margin-top:80px;
+    padding-top:28px;
+    border-top:1px solid #24393c;
+    text-align:left;
+  }
+  .footer-tagline{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--shell-muted);
+    margin:0 0 16px;
+  }
+  .footer-meta{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-width:64ch;
+  }
+  .footer-meta p{
+    font-size:13px;
+    color:var(--shell-muted);
+    margin:0;
+    line-height:1.6;
+  }
+  .footer-meta .verify-badge{font-size:13px;}
+
+  .skip-link{
+    position:absolute;
+    left:-9999px;
+    top:0;
+    background:var(--amber);
+    color:#1c1a15;
+    padding:10px 16px;
+    border-radius:0 0 8px 0;
+    font-family:var(--mono);
+    font-size:13px;
+    z-index:100;
+  }
+  .skip-link:focus{left:0;}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="hero">
+  <p class="eyebrow">AI Tool Fluency — a field guide</p>
+  <h1>Find the right AI tool for what you're actually trying to do.</h1>
+  <p class="hero-sub">This isn't a ranking of "the best AI." It's a way to reason about <strong>which tool fits which task</strong> — so the judgment still works after every tool on this page has changed.</p>
+
+  <div class="meta-note">
+    <span class="verify-badge">✓ Facts last verified: July 2026</span>
+    <span class="meta-sep">·</span>
+    <span>Pricing, limits, and features change often — confirm on the provider's site before you commit. Comparative words like "broadest," "better," or "more graceful" are our editorial judgment from hands-on research, not independent benchmarks.</span>
+  </div>
+
+  <div class="selector-panel">
+    <p class="selector-label">What are you trying to do?</p>
+    <div class="selector-cluster" role="group" aria-label="Select a task to highlight in the chart">
+      <button type="button" class="signal-btn" data-task="writing" aria-pressed="false">Writing</button>
+      <button type="button" class="signal-btn" data-task="research" aria-pressed="false">Research</button>
+      <button type="button" class="signal-btn" data-task="productivity" aria-pressed="false">Productivity</button>
+      <button type="button" class="signal-btn" data-task="creativity" aria-pressed="false">Creativity</button>
+      <button type="button" class="signal-btn" data-task="coding" aria-pressed="false">Coding</button>
+      <button type="button" class="signal-btn" data-task="data" aria-pressed="false">Data analysis</button>
+      <button type="button" class="signal-btn" data-task="learning" aria-pressed="false">Learning / tutoring</button>
+    </div>
+    <div class="selector-footer">
+      <p class="selector-hint">Pick one — it'll jump down, highlight the matching recommendation (some tasks have more than one row), and open its full reasoning below.</p>
+      <button type="button" class="clear-btn" id="clearBtn">✕ Clear selection</button>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+
+  <!-- ============ RUBRIC ============ -->
+  <section id="rubric" aria-labelledby="rubric-head">
+    <div class="section-head">
+      <p class="section-tag">The rubric</p>
+      <h2 id="rubric-head">How to think about any AI tool</h2>
+      <p class="section-desc">Walk through these four steps in order for the task you have in mind. You don't need a "winner" — you need enough reasoning to explain your own choice. This applies beyond the nine tools in this guide, too.</p>
+    </div>
+
+    <div class="rubric-grid">
+      <div class="step-card step-0">
+        <p class="step-num">Step 0</p>
+        <h3>Is AI even the right tool for this?</h3>
+        <ul>
+          <li>Could you get a reliable answer faster with a quick search, a reference book, or asking someone who already knows?</li>
+          <li>Is this a task where being wrong has real consequences (medical, legal, financial, safety)? If so, AI should support your judgment, not replace it.</li>
+        </ul>
+        <p style="margin:12px 0 0; font-size:14.5px; color:var(--shell-muted);">If AI genuinely helps, move to Step 1. If not, stop — you don't need the rest of this rubric.</p>
+      </div>
+
+      <div class="step-card">
+        <p class="step-num">Step 1 · Capability</p>
+        <h3>Can it actually do what I need?</h3>
+        <ul>
+          <li>What's the core task? (writing, research, coding, design, data, tutoring, organizing)</li>
+          <li>Does it need to remember a lot at once? Favor tools built for large context.</li>
+          <li>Does it need to be current or verifiable? Favor tools with real-time search built in.</li>
+          <li>Does it need to <em>build</em> something, not just explain it? Favor tools built to produce a finished artifact.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <p class="step-num">Step 2 · Access, Cost &amp; Privacy</p>
+        <h3>What am I giving up to use this?</h3>
+        <ul>
+          <li>Is there a free tier that does real work, or is "free" just a trial?</li>
+          <li>What does the first real paid tier cost — flat price, or usage-based and unpredictable?</li>
+          <li>Do I need to already own something else to get the AI part?</li>
+          <li>What happens to what I type or upload — is it used to train the model, and can I opt out?</li>
+        </ul>
+        <p class="honesty-rule">Built-in honesty rule: it's a legitimate answer to say <strong>"there isn't a strong option here yet."</strong></p>
+        <p class="privacy-caveat">A note on the privacy question above: this guide hasn't done a detailed, tool-by-tool privacy audit. Treat it as a personal checklist — check each tool's <em>current</em> privacy policy yourself, especially before uploading anything sensitive.</p>
+      </div>
+
+      <div class="step-card">
+        <p class="step-num">Step 3 · Experience</p>
+        <h3>Will I actually understand, keep using, and grow with this?</h3>
+        <ul>
+          <li>Does it explain itself in plain language, or assume I already know the jargon?</li>
+          <li>Is the interface something I'd use again on my own?</li>
+          <li>Am I willing to learn something more powerful but less intuitive, or do I want something usable in five minutes? Neither answer is wrong.</li>
+          <li>If I get stuck, is help easy to find?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHART ============ -->
+  <section id="chart" aria-labelledby="chart-head">
+    <div class="section-head">
+      <p class="section-tag">The chart</p>
+      <h2 id="chart-head">Task → tool</h2>
+      <p class="section-desc">The main view. Find your task, see what fits, and why.</p>
+    </div>
+
+    <div class="chart-list">
+      <div class="chart-row" data-task="writing">
+        <div class="task-name">Writing</div>
+        <div class="tool-tags">
+          <span class="tool-tag">ChatGPT</span><span class="tool-tag">Claude</span><span class="tool-tag">Gemini</span>
+        </div>
+        <div class="why-text">All three handle general writing well. <strong>Claude</strong> edges ahead for long documents and thoughtful analysis (larger context). <strong>Gemini</strong> is the lowest-friction start if you already have a Google account. <strong>ChatGPT</strong> tends to offer the broadest connected features if writing branches into other formats — our judgment based on hands-on comparison, not a benchmarked score.<br><a class="why-link" href="#cat-writing">Read the full reasoning →</a></div>
+      </div>
+
+      <div class="chart-row" data-task="research">
+        <div class="task-name">Research</div>
+        <div class="tool-tags">
+          <span class="tool-tag">ChatGPT</span><span class="tool-tag">Claude</span><span class="tool-tag">Gemini</span>
+        </div>
+        <div class="why-text">As of this guide's writing, all three do live web search with citations — no single "best," so <strong>Experience</strong> becomes the tiebreaker: pick whichever interface you're already comfortable in. (Check whether this still holds — features like this tend to spread across tools over time.) If your work needs extensive source verification (academic, journalistic, high-stakes), dedicated research-focused tools exist beyond this guide's scope.<br><a class="why-link" href="#cat-research">Read the full reasoning →</a></div>
+      </div>
+
+      <div class="chart-row" data-task="productivity">
+        <div class="task-name">Productivity</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Gemini</span><span class="tool-tag">ChatGPT</span><span class="tool-tag caveat">Notion AI ⚠</span>
+        </div>
+        <div class="why-text"><strong>Gemini</strong> leads on accessibility — usable immediately with an existing Google account. <strong>Notion AI</strong> is more purpose-built for workspace organization specifically, but requires a bigger commitment: real AI access needs the $20/mo Business plan, not the free/Plus tiers.<br><a class="why-link" href="#cat-productivity">Read the full reasoning →</a></div>
+      </div>
+
+      <div class="chart-row" data-task="creativity">
+        <div class="task-name">Creativity</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Canva AI</span>
+        </div>
+        <div class="why-text">Clear fit — no real overlap with the general chatbots. Free tier (200 Standard / 20 Premium AI uses per month) does real work before you'd need Pro.<br><a class="why-link" href="#cat-creativity">Read the full reasoning →</a></div>
+      </div>
+
+      <div class="chart-row" data-task="coding">
+        <div class="task-name">Coding — some experience</div>
+        <div class="tool-tags">
+          <span class="tool-tag">GitHub Copilot</span>
+        </div>
+        <div class="why-text">Fits in your existing editor; assumes you can already write and read code. Not a starting point for someone who's never coded.<br><a class="why-link" href="#cat-coding">Read the full reasoning →</a></div>
+      </div>
+
+      <div class="chart-row" data-task="coding">
+        <div class="task-name">Coding — true beginner</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Replit</span>
+        </div>
+        <div class="why-text">Builds working apps from plain-English prompts, browser-based, no setup. Paid tier uses credit-based billing with real overage risk — worth a warning, not just a price.<br><a class="why-link" href="#cat-coding">Read the full reasoning →</a></div>
+      </div>
+
+      <div class="chart-row" data-task="data">
+        <div class="task-name">Data analysis</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Julius AI</span>
+        </div>
+        <div class="why-text">No-code, plain-English data analysis — clear fit for someone who's never touched Python or SQL. Free tier (15 messages/month) is thin, more "preview" than "usable."<br><a class="why-link" href="#cat-data">Read the full reasoning →</a></div>
+      </div>
+
+      <div class="chart-row" data-task="learning">
+        <div class="task-name">Learning / tutoring</div>
+        <div class="tool-tags">
+          <span class="tool-tag caveat">Coursera Coach ⚠</span>
+        </div>
+        <div class="why-text">Honest answer per Step 2: <strong>there isn't a strong standalone beginner-accessible option here.</strong> Coursera Coach only comes bundled with a $399/yr course subscription.<br><a class="why-link" href="#cat-learning">Read the full reasoning →</a></div>
+      </div>
+    </div>
+
+    <details class="ref-toggle">
+      <summary>Tool-by-tool reference (details on all nine tools)</summary>
+      <div class="ref-table-wrap">
+
+        <div class="ref-card">
+          <p class="tool-name">ChatGPT</p>
+          <dl>
+            <dt>Capability</dt><dd>Combines writing, reasoning, image generation, and connected tools into one place</dd>
+            <dt>Access &amp; Cost</dt><dd>Free (ads, limited); Plus $20/mo</dd>
+            <dt>Experience</dt><dd>Familiar, widely used, lots of help online</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">Claude</p>
+          <dl>
+            <dt>Capability</dt><dd>Strong on long documents, large codebases, and thoughtful analysis</dd>
+            <dt>Access &amp; Cost</dt><dd>Free (usage-capped); Pro $20/mo</dd>
+            <dt>Experience</dt><dd>Plain-language explanations</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">Gemini</p>
+          <dl>
+            <dt>Capability</dt><dd>Live search, Workspace integration</dd>
+            <dt>Access &amp; Cost</dt><dd>Free (genuinely usable); AI Pro $19.99/mo</dd>
+            <dt>Experience</dt><dd>Zero extra signup if you use Google</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">Canva AI (Magic Studio)</p>
+          <dl>
+            <dt>Capability</dt><dd>Design / image / video generation</dd>
+            <dt>Access &amp; Cost</dt><dd>Free (200 / 20 AI uses per month); Pro ~$15/mo</dd>
+            <dt>Experience</dt><dd>Visual, drag-and-drop, low learning curve</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">GitHub Copilot</p>
+          <dl>
+            <dt>Capability</dt><dd>In-editor code completion</dd>
+            <dt>Access &amp; Cost</dt><dd>Free (2,000 completions/mo); Pro $10/mo</dd>
+            <dt>Experience</dt><dd>Requires existing coding knowledge</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">Replit</p>
+          <dl>
+            <dt>Capability</dt><dd>Builds full apps from prompts</dd>
+            <dt>Access &amp; Cost</dt><dd>Free Starter; Core $20–25/mo (⚠ credit billing)</dd>
+            <dt>Experience</dt><dd>Beginner-friendly, but billing needs active monitoring</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">Notion AI</p>
+          <dl>
+            <dt>Capability</dt><dd>Workspace + AI search / agents</dd>
+            <dt>Access &amp; Cost</dt><dd>Free / Plus = trial only; Business $20/mo for real AI</dd>
+            <dt>Experience</dt><dd>Powerful, but real cost is steep for a beginner</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">Julius AI</p>
+          <dl>
+            <dt>Capability</dt><dd>No-code data analysis</dd>
+            <dt>Access &amp; Cost</dt><dd>Free (15 msgs/mo, thin); Plus ~$20/mo</dd>
+            <dt>Experience</dt><dd>Plain-English interface, low learning curve</dd>
+          </dl>
+        </div>
+
+        <div class="ref-card">
+          <p class="tool-name">Coursera Coach</p>
+          <dl>
+            <dt>Capability</dt><dd>Tutoring embedded in courses</dd>
+            <dt>Access &amp; Cost</dt><dd>Bundled in Coursera Plus, $399/yr</dd>
+            <dt>Experience</dt><dd>Only accessible if already taking a course</dd>
+          </dl>
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ ACCORDION: DEEP DIVES ============ -->
+  <section id="deep-dives" aria-labelledby="deep-head">
+    <div class="section-head">
+      <p class="section-tag">The reasoning</p>
+      <h2 id="deep-head">Category by category</h2>
+      <p class="section-desc">Open a category to see the fuller reasoning behind the chart.</p>
+    </div>
+
+    <div class="accordion">
+
+      <details class="cat-item" id="cat-writing">
+        <summary>
+          <span class="label-group"><span class="cat-tag">Writing</span><h3>Emails, essays, brainstorming, editing</h3></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="cat-body">
+          <p class="aside-gutcheck">Before reaching for AI at all, it's worth a quick gut check: is this actually a task that needs it? A one-line reply, a quick note to yourself, or something you could dash off in thirty seconds probably doesn't need a tool — save AI for writing that benefits from a second pair of eyes, a fresh angle, or a boost past writer's block.</p>
+          <p>If you're drafting an email, brainstorming ideas, editing an essay, or trying to sound more confident in something you're putting your name on, you have three strong starting points: <strong>ChatGPT, Claude, and Gemini.</strong> All three can genuinely help — the real question isn't "which is best," it's "which fits how you'll actually use it."</p>
+          <p><strong>Start with what you're writing.</strong> A quick birthday card message or a social post doesn't need much — any of the three will do fine, so let convenience decide (whichever you already have open, or whichever comes with an account you already use). But if you're working on something long — a thesis chapter, a full report, a document you'll keep coming back to over several sessions — Claude tends to hold up better. It can keep more of your document "in mind" at once, so it's less likely to lose track of something you mentioned three pages ago or contradict a point you made earlier in a longer piece.</p>
+          <p><strong>Think about where the writing needs to go next.</strong> If your writing project is likely to spill into other formats — you'll want an image to go with the post, or you need to turn notes into a slide, or you want to keep the conversation going as voice instead of typing — ChatGPT's breadth makes that easier, since those tools live in the same place you're already writing.</p>
+          <p><strong>And consider what's easiest to just start using.</strong> If you already have a Google account, Gemini is worth trying first for exactly that reason: there's no new account to create, no new app to learn where things live. For a beginner, removing that first-step friction is sometimes the deciding factor, even before capability comes into it.</p>
+          <p><strong>A practical way to choose, if you're still unsure:</strong> try the same short writing task in two of them back to back. This isn't a shortcut around the rubric — it's the Experience layer in action. A feature list can tell you what a tool <em>can</em> do, but only using it tells you whether the interface, the tone, and the flow actually work for you. Give yourself permission to let that hands-on feel be the deciding factor.</p>
+        </div>
+      </details>
+
+      <details class="cat-item" id="cat-research">
+        <summary>
+          <span class="label-group"><span class="cat-tag">Research</span><h3>Understanding a topic, comparing viewpoints</h3></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="cat-body">
+          <p class="aside-gutcheck">Before anything else: not every question needs an AI research session. If you just need a quick fact — a date, a definition, a phone number — a regular search engine is often faster and may be all you need. Save this section for research that has some depth to it: understanding a topic, comparing viewpoints, pulling together information from multiple angles.</p>
+          <p>For that kind of research, <strong>ChatGPT, Claude, and Gemini</strong> are all genuinely capable starting points. As of this guide's writing, all three search the live web and cite their sources, and for many everyday research tasks, the gap that used to separate them has narrowed — though that doesn't mean they're interchangeable in every situation, and it's worth checking whether this still holds by the time you're reading this.</p>
+          <p><strong>So how do you actually choose?</strong> The same way as writing: this comes down to Experience more than Capability. Try the same research question in two of them. Notice which one's citations you trust more at a glance, which one's explanations feel clearer, and which interface you don't mind coming back to. That hands-on preference is a legitimate way to decide.</p>
+          <p class="callout-warn"><strong>A reminder worth keeping in mind regardless of which tool you use:</strong> an AI-generated citation tells you <em>where a claim supposedly came from</em> — it doesn't guarantee the claim is accurate, or that the source says what the AI says it says. For anything that matters, click through and check the actual source yourself before you rely on it. That habit matters more than which tool you picked.</p>
+          <p><strong>One case worth flagging on its own:</strong> if your research needs to hold up to real scrutiny — an academic paper, investigative work, anything where a source has to be verifiable and defensible, not just plausible — it's worth knowing that dedicated research-focused tools exist beyond general-purpose chatbots. They're built specifically around sourcing and citation in a way general AI assistants aren't. That's outside what this guide covers, but worth knowing before you commit to writing something you'll need to defend.</p>
+        </div>
+      </details>
+
+      <details class="cat-item" id="cat-productivity">
+        <summary>
+          <span class="label-group"><span class="cat-tag">Productivity</span><h3>Organizing, summarizing, drafting for work</h3></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="cat-body">
+          <p class="aside-gutcheck">Start with the same gut check as always: does this actually need AI, or is it a task you already have a system for? If you've got a to-do list app you like, a calendar that works, and a note-taking habit that sticks, adding AI on top isn't automatically an improvement — it's worth it when you're stuck organizing something messy, need help summarizing a pile of notes, or want a tool to actually draft things for you, not just store them.</p>
+          <p>If that's you, <strong>Gemini and ChatGPT</strong> are the places to start, with <strong>Notion AI</strong> as a specialist option worth knowing about but not necessarily starting with.</p>
+          <p><strong>Workflow fit matters more here than in most other categories.</strong> If you already have a Google account, Gemini's integration with Gmail, Docs, and Sheets means it can act on things you're already using — drafting a reply in your inbox, summarizing a doc you already have open — without asking you to move your work somewhere new. ChatGPT covers similar ground with a more general-purpose feel, useful if your "productivity" needs are more about drafting and thinking than about living inside a specific set of apps.</p>
+          <p><strong>Notion AI is worth knowing about, but go in with the right expectations.</strong> It's genuinely built for organizing and connecting your notes, tasks, and documents in one place — if you're the kind of person who wants a single workspace for everything, that's a real strength the general chatbots don't match. But the free and cheaper tiers only offer a limited trial of the AI features; the version that actually delivers on that promise requires the $20/month Business plan. If you're just starting out, it's reasonable to try Gemini or ChatGPT first and only consider Notion AI once you know you want that all-in-one workspace enough to pay for it.</p>
+          <p class="callout-warn"><strong>A word on Access, Cost &amp; Privacy here specifically:</strong> productivity tools often touch more of your personal or work information than a one-off writing or research question does — your calendar, your documents, your notes. It's worth a moment's thought about what you're comfortable connecting before you link an AI tool to your whole inbox or workspace, not just what it costs.</p>
+          <p class="callout-takeaway"><strong>The takeaway:</strong> the most productive AI tool is often the one that fits into a workflow you'll actually keep using — not necessarily the one with the longest feature list.</p>
+        </div>
+      </details>
+
+      <details class="cat-item" id="cat-creativity">
+        <summary>
+          <span class="label-group"><span class="cat-tag">Creativity</span><h3>Design, images, presentations, video</h3></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="cat-body">
+          <p class="aside-gutcheck">The gut check here looks a little different: if you already know exactly what you want to make and have the design skills to make it, you may not need AI at all — it shines most when you're starting from a blank page, need something fast, or want to explore a few directions before committing.</p>
+          <p>Creative work can mean a lot of different things — from designing a presentation or social media post to generating images or editing a short video. If you're looking for an AI tool that helps you create visual content without learning professional design software, <strong>Canva AI (Magic Studio)</strong> is a strong place to start. Within the scope of this guide, this isn't really a "pick between a few good options" situation — the general chatbots aren't really built for visual design the way Canva is, so the choice is more about <em>whether</em> to use it than <em>which</em> tool to use.</p>
+          <p><strong>Why Canva specifically fits creative work.</strong> It's built around a visual, drag-and-drop editor first, with AI layered on top of that — so instead of describing what you want in a chat window and hoping the result matches your mental picture, you're working inside an actual design canvas the whole time. That matters for creative tasks in a way it doesn't for writing: you can see your poster, social post, or presentation taking shape as you go, and nudge it rather than starting over with a new prompt.</p>
+          <p><strong>What you can actually do with the free tier.</strong> Canva's free plan includes a real monthly allowance of AI uses (200 lighter "Standard" actions or 20 more advanced "Premium" ones, sharing the same pool) — enough to genuinely try AI-assisted design before deciding whether to pay for more. That's a meaningfully different situation from some of the other tools in this guide where "free" barely gets you in the door.</p>
+          <p><strong>One thing worth knowing before you start experimenting:</strong> every attempt draws from that same monthly pool, including ones that don't turn out how you wanted. If you're the type to generate five variations before landing on one you like, you'll burn through the free allowance faster than the numbers above might suggest. That's not a reason to avoid it — just a reason to expect the free tier to feel more generous for occasional use than for heavy experimentation.</p>
+          <p class="callout-takeaway"><strong>The takeaway:</strong> for creative work, the question isn't really "which AI tool" — it's "how much design work do you want AI to help with, versus how much you want to do by hand." Canva's strength is letting you mix both in the same place.</p>
+        </div>
+      </details>
+
+      <details class="cat-item" id="cat-coding">
+        <summary>
+          <span class="label-group"><span class="cat-tag">Coding</span><h3>From your first script to a real editor workflow</h3></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="cat-body">
+          <p class="aside-gutcheck">The gut check here matters more than usual: "coding" covers a huge range, from tweaking a spreadsheet formula to building a real application, and where you're starting from changes which tool actually helps.</p>
+          <p>This is the one category in the guide where we split the recommendation by experience level, because a tool that's great for someone who already codes can be genuinely unhelpful — even discouraging — for someone who's never written a line.</p>
+          <p><strong>If you've written some code before</strong> — even just enough to be dangerous, a class you took once, a script you half-understood — <strong>GitHub Copilot</strong> is built for you. It lives inside a code editor and works alongside you as you type: finishing lines, suggesting fixes, answering questions about code you're already looking at. It's an accelerator, not a teacher — it assumes you can read what it suggests and judge whether it's right. If that description doesn't sound like you yet, Copilot will likely feel like being handed tools whose names you don't know.</p>
+          <p><strong>If you've never coded at all, start with Replit instead.</strong> The difference isn't really about the "AI" part — it's about not needing to set anything up first. There's no editor to install, no environment to configure, nothing to get right before you can start. You describe what you want in plain English, and Replit's AI Agent builds a working app from that description, right in your browser. It's a great way to experiment and understand how applications are put together, but you'll still learn more by taking time to read, test, and modify what the AI creates rather than just accepting the result.</p>
+          <p><strong>Test what you get, no matter which tool built it.</strong> Even if the AI produces working code, test it yourself. A program that runs isn't always a program that behaves correctly — it might do the wrong thing quietly instead of failing loudly, and you're the one who'll notice if you actually try it.</p>
+          <p class="callout-warn"><strong>A cost warning that matters more here than elsewhere:</strong> Replit's paid tier doesn't charge a flat monthly fee — it uses a credit system where more complex requests use up more of your balance, and it's possible to go over without much warning. If you move past the free tier, keep an eye on usage rather than assuming the sticker price is your real cost.</p>
+          <p class="callout-takeaway"><strong>The takeaway:</strong> in coding, "which tool is right" depends less on the task and more on you — specifically, whether you're extending skills you already have, or trying to build something for the first time without having those skills yet. Be honest about which one you are; it'll save you a frustrating first hour.</p>
+        </div>
+      </details>
+
+      <details class="cat-item" id="cat-data">
+        <summary>
+          <span class="label-group"><span class="cat-tag">Data analysis</span><h3>Spreadsheets, CSVs, finding patterns</h3></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="cat-body">
+          <p class="aside-gutcheck">The gut check here is worth taking seriously: if your data fits comfortably in a spreadsheet and you just need a sum, an average, or a simple chart, you probably don't need AI at all — a spreadsheet's built-in tools will get you there faster. AI earns its place when you have more data than you can eyeball, or when you know roughly what question you want answered but not how to get there with formulas.</p>
+          <p>If that's you, <strong>Julius AI</strong> is built specifically for this. You upload a spreadsheet or CSV file and ask your question in plain English — "which month had the highest sales," "is there a pattern in these survey responses" — and it writes and runs the analysis behind the scenes, then hands you back a chart or a written answer. You never have to see, write, or understand the code doing the work.</p>
+          <p><strong>Why this is worth a dedicated tool rather than just using ChatGPT or Claude.</strong> The general chatbots can also help with many data analysis tasks, but Julius is built around it specifically: it's designed to hold onto a dataset across a longer back-and-forth, and in our testing it tended to generate cleaner charts by default and recover more gracefully when data was messy or a question was oddly phrased — again, our judgment from using it, not a formal benchmark. For a one-off question, the general tools are fine. For sitting down and actually working through a dataset, a purpose-built tool tends to hold up better.</p>
+          <p><strong>Set your expectations on the free tier before you start.</strong> Julius's free plan gives you 15 messages a month — that's realistically enough to try the tool once and see if it fits how you work, not enough for ongoing use. Think of it as a test drive rather than a real free option, and budget for the paid tier if you find yourself relying on it.</p>
+          <p class="callout-warn"><strong>A caution that applies here more than almost anywhere else in this guide:</strong> treat the output as a draft, not a verdict. AI-assisted analysis can misread a column, miscount a category, or draw a conclusion from a pattern that isn't really there — and because the answer comes back looking clean and confident, it's easy to trust it more than you should. If a number is going into a decision that matters, check it against the raw data yourself before you rely on it.</p>
+          <p class="callout-warn"><strong>One more thing worth knowing before you upload anything:</strong> AI can help analyze your data, but it can't compensate for missing information, incorrect entries, or inconsistent formatting. Good analysis starts with reasonably clean data — no tool, AI or otherwise, can reliably make sense of a spreadsheet that's a mess going in.</p>
+        </div>
+      </details>
+
+      <details class="cat-item" id="cat-learning">
+        <summary>
+          <span class="label-group"><span class="cat-tag">Learning / tutoring</span><h3>Understanding concepts, being taught something new</h3></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="cat-body">
+          <p class="aside-gutcheck">The gut check here is a genuinely useful one: if you're trying to understand a specific concept right now — what a term means, how something works, why a step in a process happens — you may not need a dedicated tutoring tool at all. ChatGPT, Claude, and Gemini can all explain things clearly, walk through examples, and answer follow-up questions, which covers a lot of what people actually mean by "I want to learn this." You'll usually get better results if you ask the AI to teach rather than simply answer — for example, by requesting explanations at your level, asking it to quiz you, or having it guide you through a problem one step at a time.</p>
+          <p><strong>Where this category gets honest, per our rubric's Step 2 rule:</strong> we don't have a strong standalone, beginner-accessible tool to recommend here. <strong>Coursera Coach</strong> is a genuinely good AI tutor — it explains concepts multiple ways, quizzes you on material, and tracks what you've learned — but it isn't something you can try on its own. It only comes bundled inside a Coursera Plus subscription, which costs $399 a year. There's no cheap or free way to reach it directly.</p>
+          <p><strong>So what should you actually do?</strong> If you're motivated enough to commit to structured courses anyway — you want certificates, a defined curriculum, a reason to stay accountable — Coursera Plus with Coach included is a reasonable package deal, not just a tutor purchased separately. But if you're looking for tutoring-style help as a standalone thing, without committing to a whole course platform, your more realistic starting point is going back to the general tools: ask ChatGPT, Claude, or Gemini to explain a concept, quiz you on it, or walk through a problem step by step. It's not purpose-built tutoring, but it's free, accessible today, and covers most of what a beginner actually needs.</p>
+          <p><strong>Why we're naming this gap instead of quietly recommending Coursera Coach anyway:</strong> this guide's whole point is teaching you to judge tools honestly, not to make every category look equally solved. Learning/tutoring is the one place where the honest answer is "the accessible option is the general tools you already have, and the specialized option costs real money" — and that's worth knowing plainly rather than glossing over.</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- ============ DILIGENCE STATEMENT ============ -->
+  <section id="diligence" aria-labelledby="diligence-head">
+    <div class="section-head">
+      <p class="section-tag">Appendix</p>
+      <h2 id="diligence-head">Diligence statement</h2>
+      <p class="section-desc">How this guide was made, reviewed, and verified.</p>
+    </div>
+
+    <details class="ref-toggle">
+      <summary>Read the full diligence statement</summary>
+      <div class="ref-table-wrap">
+        <div class="ref-card">
+          <p>I used Claude as my primary AI collaborator throughout this project, from initial brainstorming through final implementation. Claude helped me plan, research, write, revise, and build the interactive web guide, working through a structured Description–Discernment process at every stage rather than accepting first drafts.</p>
+          <p>I shared only information relevant to the project — goals, design decisions, content drafts, and implementation details — and did not knowingly include sensitive personal, confidential, or proprietary information. Because this guide compares publicly available AI tools, I was deliberate about representing each one fairly: no tool is promoted without justification, and where a tool had real accessibility or pricing limitations, I chose to name that honestly rather than smooth it over.</p>
+          <p>This guide is intended for beginner and casual AI users looking for practical help choosing between AI tools. Readers should understand that AI contributed substantially to drafting and structuring the content — brainstorming the framework, writing section drafts, designing the interactive page, and improving its usability and accessibility — but that every recommendation reflects my own review and final judgment, not an unexamined AI output.</p>
+          <p>I reviewed each major task individually before approving it and moving forward. I pushed back on drafts, requested specific revisions, asked Claude to verify time-sensitive information, such as pricing and feature availability, through live search rather than relying solely on model knowledge, and asked for editorial judgments (comparative claims about which tool is "better" or "broader") to be clearly distinguished from verified information. I caught and corrected at least one real inconsistency in the final build myself.</p>
+          <p>What I have not independently confirmed is hands-on usability and accessibility testing of the finished page — keyboard navigation, mobile rendering, and screen-reader behavior were reviewed at the code level but not verified by me in a live browser. That remains an open item.</p>
+          <p>Although AI contributed substantially throughout this project, I made the final decisions about what to include, revise, verify, and publish, and I accept full responsibility for the finished guide, including any remaining errors or omissions. This project reinforced for me that responsible AI use isn't just about generating content — it's about the review, verification, and judgment a person applies before putting that work in front of others.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <p class="footer-tagline">A beginner's field guide to choosing AI tools — built to teach judgment, not to rank winners.</p>
+    <div class="footer-meta">
+      <p><span class="verify-badge">✓ Last verified: July 2026</span></p>
+      <p>Pricing, free-tier limits, and features listed here can and do change — always confirm current details on the provider's own site before you commit to a paid plan.</p>
+      <p>Recommendations in this guide combine verified facts (pricing, access, availability) with editorial judgment formed through hands-on research — not formal, independent benchmarking. Where wording sounds comparative ("broadest," "better," "more graceful"), treat it as informed opinion, not a lab result.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.signal-btn'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.chart-row'));
+  var clearBtn = document.getElementById('clearBtn');
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function clearHighlights(){
+    rows.forEach(function(r){
+      r.classList.remove('highlighted','highlighted-static');
+    });
+  }
+
+  function pressOnly(target){
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b === target ? 'true' : 'false');
+    });
+  }
+
+  function deselectAll(){
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    clearHighlights();
+    clearBtn.classList.remove('active');
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var isActive = btn.getAttribute('aria-pressed') === 'true';
+      clearHighlights();
+
+      if(isActive){
+        // toggle off
+        btn.setAttribute('aria-pressed','false');
+        clearBtn.classList.remove('active');
+        return;
+      }
+
+      pressOnly(btn);
+      clearBtn.classList.add('active');
+      var task = btn.getAttribute('data-task');
+      var matches = rows.filter(function(r){ return r.getAttribute('data-task') === task; });
+
+      matches.forEach(function(r){
+        r.classList.add('highlighted','highlighted-static');
+      });
+
+      // Open the matching deep-dive accordion section too
+      var deepDive = document.getElementById('cat-' + task);
+      if(deepDive && !deepDive.hasAttribute('open')){
+        deepDive.setAttribute('open','');
+      }
+
+      if(matches.length){
+        matches[0].scrollIntoView({behavior: prefersReducedMotion ? 'auto' : 'smooth', block:'center'});
+      }
+    });
+  });
+
+  clearBtn.addEventListener('click', deselectAll);
+})();
+</script>
+
+</body>
+</html>
